@@ -4,7 +4,6 @@ $ anandafetch
                                             -------------
                                             Name: Ananda Dev Nath
                                             OS: Ubuntu 26.04 LTS x86_64
-                                            Location: Chattogram, Bangladesh
                                             Role: Full-Stack Software Engineer (MERN + Next.js)
                                             Uni: BSc in Computer Science @ East Delta University (2023 - 2027)
                                             Experience: Frontend Developer Intern @ Job Notified (Jun - Jul 2025)
@@ -29,9 +28,6 @@ ossyNMMMNyMMhsssssssssssssshmmmhssssssso    projects
       -+sssssssssssssssssyyyssss+-          ------------
         `:+ssssssssssssssssss+:`            1st Place: SoSET Research Day (Senior), East Delta University
             .-/+oossssoo+/-.                5th Place: East Delta University Hackathon
-                                            Codeforces: Ra-ccoonX (peak 801)
-                                            CodeChef: raccoonx (peak 913)
-                                            LeetCode: AnandadevNath (50+ solved)
 
                                             contacts
                                             --------
