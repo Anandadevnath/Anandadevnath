@@ -1,12 +1,15 @@
 """Draw activity.svg and about.svg from GitHub data. Needs GITHUB_TOKEN and GITHUB_USER."""
 import json
 import os
+import textwrap
 import urllib.request
+from collections import Counter
 from datetime import date
+from html import escape
 
-QUERY = """query($u:String!){user(login:$u){createdAt followers{totalCount} following{totalCount}
+QUERY = """query($u:String!){user(login:$u){name bio createdAt followers{totalCount} following{totalCount}
 repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,orderBy:{field:STARGAZERS,direction:DESC}){
-totalCount nodes{stargazerCount}}
+totalCount nodes{stargazerCount primaryLanguage{name}}}
 contributionsCollection{contributionCalendar{
 totalContributions weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}}"""
 # One theme for both cards: teal from the banner, no background so the page shows through.
@@ -62,6 +65,11 @@ def uptime(created, today):
     return f"{months // 12} years, {months % 12} months on GitHub"
 
 
+def top_languages(repos):
+    counts = Counter(r["primaryLanguage"]["name"] for r in repos if r["primaryLanguage"])
+    return ", ".join(name for name, _ in counts.most_common(4))
+
+
 def prompt(user, y, command):
     return text(40, y, f'<tspan fill="{ACCENT}" font-weight="700">{user.lower()}@github</tspan>:~$ {command}', 14)
 
@@ -74,8 +82,7 @@ def render_about(user, data):
     repos = data["repositories"]
     since = date.fromisoformat(data["createdAt"][:10])
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" '
-           f'font-family="{FONT}" role="img" aria-label="About {user}: '
-           'frontend or full-stack engineer who loves Linux and Open Source">', STYLE,
+           f'font-family="{FONT}" role="img" aria-label="About {user}">', STYLE,
            prompt(user, 24, "neofetch")]
 
     # textLength pins the columns, so any fallback monospace font lines up.
@@ -89,10 +96,10 @@ def render_about(user, data):
                         14, extra='textLength="780" lengthAdjust="spacingAndGlyphs"'))
 
     heading(64, "About")
-    out.append(text(58, 88, "I love Linux and Open Source", 14, STRONG))
-    for y, key, value in ((116, "Name", "RaccoonX"), (138, "Role", "Frontend or full-stack engineer"),
+    out.append(text(58, 88, escape(textwrap.shorten(data["bio"] or "", 80, placeholder="...")), 14, STRONG))
+    for y, key, value in ((116, "Name", escape(data["name"] or user)), (138, "Role", "Frontend or full-stack engineer"),
                           (160, "Uptime", uptime(since, date.today())),
-                          (182, "Languages", "JavaScript, TypeScript, HTML, Python")):
+                          (182, "Languages", escape(top_languages(repos["nodes"])))):
         row(y, 40, key, value, 86)
     heading(224, "Contact")
     row(248, 40, "GitHub", f"github.com/{user.lower()}", 86)
