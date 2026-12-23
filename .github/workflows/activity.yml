@@ -20,9 +20,9 @@ jobs:
           GITHUB_USER: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: commit activity.svg if it changed
+      - name: commit cards if it changed
         run: |
-          git add activity.svg
+          git add activity.svg about.svg
           git diff --cached --quiet && exit 0
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update activity card"
           git push

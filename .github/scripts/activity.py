@@ -1,10 +1,13 @@
-"""Draw activity.svg from the GitHub contribution calendar. Needs GITHUB_TOKEN and GITHUB_USER."""
+"""Draw activity.svg and about.svg from GitHub data. Needs GITHUB_TOKEN and GITHUB_USER."""
 import json
 import os
 import urllib.request
 from datetime import date
 
-QUERY = """query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{
+QUERY = """query($u:String!){user(login:$u){createdAt followers{totalCount} following{totalCount}
+repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,orderBy:{field:STARGAZERS,direction:DESC}){
+totalCount nodes{stargazerCount}}
+contributionsCollection{contributionCalendar{
 totalContributions weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}}"""
 COLORS = {"NONE": "#1b2232", "FIRST_QUARTILE": "#1f4a5a", "SECOND_QUARTILE": "#2b7488",
           "THIRD_QUARTILE": "#45adc4", "FOURTH_QUARTILE": "#5ee0ff"}
@@ -19,7 +22,7 @@ def fetch(user, token):
         body = json.load(res)
     if "errors" in body:
         raise SystemExit(body["errors"])
-    return body["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    return body["data"]["user"]
 
 
 def streaks(counts):
@@ -43,6 +46,64 @@ def label(day):
 
 def text(x, y, body, size=12, fill="#8b949e", extra=""):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{body}</text>'
+
+
+def uptime(created, today):
+    months = (today.year - created.year) * 12 + today.month - created.month - (today.day < created.day)
+    return f"{months // 12} years, {months % 12} months on GitHub"
+
+
+def render_about(user, data):
+    cal = data["contributionsCollection"]["contributionCalendar"]
+    days = [d for w in cal["weeks"] for d in w["contributionDays"]]
+    counts = [d["contributionCount"] for d in days]
+    current, longest = streaks(counts)
+    repos = data["repositories"]
+    since = date.fromisoformat(data["createdAt"][:10])
+    blue, white = "#58a6ff", "#e6edf3"
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="860" height="540" viewBox="0 0 860 540" '
+           f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-label="About {user}: '
+           'frontend or full-stack engineer who loves Linux and Open Source">',
+           '<rect x="1" y="1" width="858" height="538" rx="14" fill="#0d1117" stroke="#388bfd"/>']
+
+    def prompt(y, command):
+        out.append(text(40, y, f'<tspan fill="{blue}" font-weight="700">{user.lower()}@github</tspan>:~$ {command}', 14))
+
+    # textLength pins the columns, so any fallback monospace font lines up.
+    def row(y, x, key, value, width):
+        dots = "." * max(2, width - len(key) - len(str(value)) - 5)
+        out.append(text(x, y, f'. <tspan fill="{blue}">{key}:</tspan> {dots} <tspan fill="{white}">{value}</tspan>',
+                        14, extra=f'textLength="{width * 9}" lengthAdjust="spacingAndGlyphs"'))
+
+    def heading(y, title):
+        out.append(text(160, y, f'- <tspan fill="{blue}" font-weight="700">{title}</tspan> {"─" * (57 - len(title))}',
+                        14, extra='textLength="540" lengthAdjust="spacingAndGlyphs"'))
+
+    prompt(40, "neofetch")
+    out.append(text(160, 84, f'<tspan fill="{blue}" font-weight="700">{user.lower()}</tspan>@<tspan fill="{blue}" '
+                             f'font-weight="700">github</tspan> {"─" * (59 - len(user + "@github"))}',
+                    14, extra='textLength="540" lengthAdjust="spacingAndGlyphs"'))
+    for y, key, value in ((108, "Name", "RaccoonX"), (130, "Role", "Frontend or full-stack engineer"),
+                          (152, "Uptime", uptime(since, date.today())),
+                          (174, "Languages", "JavaScript, TypeScript, HTML, Python")):
+        row(y, 160, key, value, 60)
+    heading(212, "About")
+    out.append(text(178, 234, "I love Linux and Open Source", 14, white))
+    heading(272, "Contact")
+    row(294, 160, "GitHub", f"github.com/{user.lower()}", 60)
+    heading(332, "GitHub Stats")
+    stars = sum(r["stargazerCount"] for r in repos["nodes"])
+    for i, (a, x, b, y) in enumerate((
+            ("Repos", repos["totalCount"], "Stars", stars),
+            ("Followers", data["followers"]["totalCount"], "Following", data["following"]["totalCount"]),
+            ("Contributions", f'{cal["totalContributions"]:,}', "Active days", sum(map(bool, counts))),
+            ("Streak", f"{current}d", "Best streak", f"{longest}d"))):
+        row(354 + i * 22, 160, a, x, 28)
+        out.append(text(424, 354 + i * 22, "|", 14))
+        row(354 + i * 22, 448, b, y, 28)
+    prompt(498, f'<tspan fill="{blue}">█</tspan>')
+    out.append("</svg>")
+    return "\n".join(out)
 
 
 def render(user, cal):
@@ -106,7 +167,11 @@ def render(user, cal):
 if __name__ == "__main__":
     assert streaks([1, 1, 1, 0, 1, 1, 0]) == (2, 3)
     assert streaks([0]) == (0, 0)
+    assert uptime(date(2024, 3, 20), date(2026, 12, 19)) == "2 years, 8 months on GitHub"
     name = os.environ["GITHUB_USER"]
-    svg = render(name, fetch(name, os.environ["GITHUB_TOKEN"]))
+    data = fetch(name, os.environ["GITHUB_TOKEN"])
+    calendar = data["contributionsCollection"]["contributionCalendar"]
     with open("activity.svg", "w", encoding="utf-8") as f:
-        f.write(svg + "\n")
+        f.write(render(name, calendar) + "\n")
+    with open("about.svg", "w", encoding="utf-8") as f:
+        f.write(render_about(name, data) + "\n")
