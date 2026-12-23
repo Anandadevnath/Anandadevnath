@@ -7,7 +7,7 @@
 
 ## Activity
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/activity-graph?username=anandadevnath&theme=github-dark&mode=dark" alt="anandadevnath's contribution activity" width="100%" />
+  <img src="activity.svg" alt="anandadevnath's contribution activity" width="100%" />
 </p>
 
 <div align="center">
