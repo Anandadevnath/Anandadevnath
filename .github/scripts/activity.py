@@ -9,8 +9,17 @@ repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,orderBy:{field:STA
 totalCount nodes{stargazerCount}}
 contributionsCollection{contributionCalendar{
 totalContributions weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}}"""
-COLORS = {"NONE": "#1b2232", "FIRST_QUARTILE": "#1f4a5a", "SECOND_QUARTILE": "#2b7488",
-          "THIRD_QUARTILE": "#45adc4", "FOURTH_QUARTILE": "#5ee0ff"}
+# One theme for both cards: teal from the banner, no background so the page shows through.
+ACCENT, STRONG, MUTED, GRID = "#56c2b0", "#e6edf3", "#8b949e", "#30363d"
+COLORS = {"NONE": "#21262d", "FIRST_QUARTILE": "#173f3a", "SECOND_QUARTILE": "#22675d",
+          "THIRD_QUARTILE": "#359588", "FOURTH_QUARTILE": "#6fdcc8"}
+LIGHT = dict(zip((ACCENT, STRONG, MUTED, GRID, *COLORS.values()),
+                 ("#0f766e", "#1f2328", "#59636e", "#d1d9e0", "#ebedf0", "#b7e4dc", "#6fcabd", "#2f9e90", "#0f6b62")))
+STYLE = ("<style>@media (prefers-color-scheme: light){"
+         + "".join(f'[fill="{d}"]{{fill:{l}}}[stroke="{d}"]{{stroke:{l}}}[stop-color="{d}"]{{stop-color:{l}}}'
+                   for d, l in LIGHT.items())
+         + "}</style>")
+FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 
 
 def fetch(user, token):
@@ -44,13 +53,17 @@ def label(day):
     return f"{d:%b} {d.day}"
 
 
-def text(x, y, body, size=12, fill="#8b949e", extra=""):
+def text(x, y, body, size=12, fill=MUTED, extra=""):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{body}</text>'
 
 
 def uptime(created, today):
     months = (today.year - created.year) * 12 + today.month - created.month - (today.day < created.day)
     return f"{months // 12} years, {months % 12} months on GitHub"
+
+
+def prompt(user, y, command):
+    return text(40, y, f'<tspan fill="{ACCENT}" font-weight="700">{user.lower()}@github</tspan>:~$ {command}', 14)
 
 
 def render_about(user, data):
@@ -60,48 +73,39 @@ def render_about(user, data):
     current, longest = streaks(counts)
     repos = data["repositories"]
     since = date.fromisoformat(data["createdAt"][:10])
-    blue, white = "#58a6ff", "#e6edf3"
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="860" height="540" viewBox="0 0 860 540" '
-           f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-label="About {user}: '
-           'frontend or full-stack engineer who loves Linux and Open Source">',
-           '<rect x="1" y="1" width="858" height="538" rx="14" fill="#0d1117" stroke="#388bfd"/>']
-
-    def prompt(y, command):
-        out.append(text(40, y, f'<tspan fill="{blue}" font-weight="700">{user.lower()}@github</tspan>:~$ {command}', 14))
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" '
+           f'font-family="{FONT}" role="img" aria-label="About {user}: '
+           'frontend or full-stack engineer who loves Linux and Open Source">', STYLE,
+           prompt(user, 24, "neofetch")]
 
     # textLength pins the columns, so any fallback monospace font lines up.
     def row(y, x, key, value, width):
         dots = "." * max(2, width - len(key) - len(str(value)) - 5)
-        out.append(text(x, y, f'. <tspan fill="{blue}">{key}:</tspan> {dots} <tspan fill="{white}">{value}</tspan>',
+        out.append(text(x, y, f'. <tspan fill="{ACCENT}">{key}:</tspan> {dots} <tspan fill="{STRONG}">{value}</tspan>',
                         14, extra=f'textLength="{width * 9}" lengthAdjust="spacingAndGlyphs"'))
 
     def heading(y, title):
-        out.append(text(160, y, f'- <tspan fill="{blue}" font-weight="700">{title}</tspan> {"─" * (57 - len(title))}',
-                        14, extra='textLength="540" lengthAdjust="spacingAndGlyphs"'))
+        out.append(text(40, y, f'- <tspan fill="{ACCENT}" font-weight="700">{title}</tspan> {"─" * (83 - len(title))}',
+                        14, extra='textLength="780" lengthAdjust="spacingAndGlyphs"'))
 
-    prompt(40, "neofetch")
-    out.append(text(160, 84, f'<tspan fill="{blue}" font-weight="700">{user.lower()}</tspan>@<tspan fill="{blue}" '
-                             f'font-weight="700">github</tspan> {"─" * (59 - len(user + "@github"))}',
-                    14, extra='textLength="540" lengthAdjust="spacingAndGlyphs"'))
-    for y, key, value in ((108, "Name", "RaccoonX"), (130, "Role", "Frontend or full-stack engineer"),
-                          (152, "Uptime", uptime(since, date.today())),
-                          (174, "Languages", "JavaScript, TypeScript, HTML, Python")):
-        row(y, 160, key, value, 60)
-    heading(212, "About")
-    out.append(text(178, 234, "I love Linux and Open Source", 14, white))
-    heading(272, "Contact")
-    row(294, 160, "GitHub", f"github.com/{user.lower()}", 60)
-    heading(332, "GitHub Stats")
+    heading(64, "About")
+    out.append(text(58, 88, "I love Linux and Open Source", 14, STRONG))
+    for y, key, value in ((116, "Name", "RaccoonX"), (138, "Role", "Frontend or full-stack engineer"),
+                          (160, "Uptime", uptime(since, date.today())),
+                          (182, "Languages", "JavaScript, TypeScript, HTML, Python")):
+        row(y, 40, key, value, 86)
+    heading(224, "Contact")
+    row(248, 40, "GitHub", f"github.com/{user.lower()}", 86)
+    heading(290, "GitHub Stats")
     stars = sum(r["stargazerCount"] for r in repos["nodes"])
     for i, (a, x, b, y) in enumerate((
             ("Repos", repos["totalCount"], "Stars", stars),
             ("Followers", data["followers"]["totalCount"], "Following", data["following"]["totalCount"]),
             ("Contributions", f'{cal["totalContributions"]:,}', "Active days", sum(map(bool, counts))),
             ("Streak", f"{current}d", "Best streak", f"{longest}d"))):
-        row(354 + i * 22, 160, a, x, 28)
-        out.append(text(424, 354 + i * 22, "|", 14))
-        row(354 + i * 22, 448, b, y, 28)
-    prompt(498, f'<tspan fill="{blue}">█</tspan>')
+        row(314 + i * 22, 40, a, x, 41)
+        out.append(text(424, 314 + i * 22, "|", 14))
+        row(314 + i * 22, 451, b, y, 41)
     out.append("</svg>")
     return "\n".join(out)
 
@@ -117,22 +121,22 @@ def render(user, cal):
     ys = [360 - n * 180 / top for n in counts]
 
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="860" height="560" viewBox="0 0 860 560" '
-           f'font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="{sum(counts)} contributions by {user} in the last 90 days">',
-           '<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee0ff" stop-opacity=".45"/>'
-           '<stop offset="1" stop-color="#5ee0ff" stop-opacity="0"/></linearGradient></defs>',
-           '<rect x="1" y="1" width="858" height="558" rx="18" fill="#0f131c" stroke="#263044"/>',
-           text(40, 42, f"CONTRIBUTION ACTIVITY · @{user.upper()}", 12, extra='letter-spacing="3" font-weight="700"')]
+           f'font-family="{FONT}" role="img" aria-label="{sum(counts)} contributions by {user} in the last 90 days">',
+           STYLE,
+           f'<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACCENT}" stop-opacity=".45"/>'
+           f'<stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient></defs>',
+           prompt(user, 32, "git log --activity")]
 
     stats = [(sum(counts), "contributions · last 90 days"), (sum(map(bool, counts)), "active days"),
              (counts[peak], f"best day · {label(recent[peak]['date'])}"), (f"{current}d", "current streak")]
     for i, (value, caption) in enumerate(stats):
-        x = 40 + i * 205
-        out += [text(x, 90, value, 28, "#5ee0ff" if i == 0 else "#e6edf3", 'font-weight="700"'),
+        x = (40, 300, 480, 660)[i]
+        out += [text(x, 90, value, 28, ACCENT if i == 0 else STRONG, 'font-weight="700"'),
                 text(x, 112, caption)]
 
     for i in range(5):
         y = 360 - i * 45
-        out += [f'<path d="M76 {y}H820" stroke="#263044" stroke-dasharray="3 5"/>',
+        out += [f'<path d="M76 {y}H820" stroke="{GRID}" stroke-dasharray="3 5"/>',
                 text(64, y + 4, f"{top * i / 4:g}", 11, extra='text-anchor="end"')]
     out += [text(f"{xs[i]:.1f}", 380, f"{date.fromisoformat(d['date']):%b}", 11, extra='text-anchor="middle"')
             for i, d in enumerate(recent) if d["date"].endswith("-01")]
@@ -143,16 +147,16 @@ def render(user, cal):
         mid = (x0 + x1) / 2
         line += f"C{mid:.1f} {y0:.1f} {mid:.1f} {y1:.1f} {x1:.1f} {y1:.1f}"
     out += [f'<path d="{line}L{xs[-1]:.1f} 360L{xs[0]:.1f} 360Z" fill="url(#a)"/>',
-            f'<path d="{line}" fill="none" stroke="#3fc5f0" stroke-width="2.5"/>',
-            f'<circle cx="{xs[peak]:.1f}" cy="{ys[peak]:.1f}" r="5" fill="#0f131c" stroke="#5ee0ff" stroke-width="2.5"/>']
+            f'<path d="{line}" fill="none" stroke="{ACCENT}" stroke-width="2.5"/>',
+            f'<circle cx="{xs[peak]:.1f}" cy="{ys[peak]:.1f}" r="5" fill="none" stroke="{ACCENT}" stroke-width="2.5"/>']
 
     px, py = xs[peak], ys[peak]
     bx = px - 154 if px > 240 else px + 12
-    out += [f'<rect x="{bx:.1f}" y="{py - 12:.1f}" width="142" height="24" rx="12" fill="#0f131c" stroke="#2b7488"/>',
+    out += [f'<rect x="{bx:.1f}" y="{py - 12:.1f}" width="142" height="24" rx="12" fill="none" stroke="{ACCENT}"/>',
             text(f"{bx + 71:.1f}", f"{py + 4:.1f}", f"Peak · {label(recent[peak]['date'])} · {counts[peak]}",
-                 11, "#e6edf3", 'font-weight="700" text-anchor="middle"')]
+                 11, STRONG, 'font-weight="700" text-anchor="middle"')]
 
-    out.append(text(40, 418, f'<tspan fill="#e6edf3" font-weight="700">{cal["totalContributions"]:,} contributions in the last year</tspan>'
+    out.append(text(40, 418, f'<tspan fill="{STRONG}" font-weight="700">{cal["totalContributions"]:,} contributions in the last year</tspan>'
                              f" · longest streak {longest} days"))
     for col, week in enumerate(cal["weeks"]):
         out += [f'<rect x="{40 + col * 14.7:.1f}" y="{434 + d["weekday"] * 14}" width="11" height="11" rx="2.5" '

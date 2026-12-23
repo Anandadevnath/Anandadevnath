@@ -1,27 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="540" viewBox="0 0 860 540" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-label="About Anandadevnath: frontend or full-stack engineer who loves Linux and Open Source">
-<rect x="1" y="1" width="858" height="538" rx="14" fill="#0d1117" stroke="#388bfd"/>
-<text x="40" y="40" font-size="14" fill="#8b949e" ><tspan fill="#58a6ff" font-weight="700">anandadevnath@github</tspan>:~$ neofetch</text>
-<text x="160" y="84" font-size="14" fill="#8b949e" textLength="540" lengthAdjust="spacingAndGlyphs"><tspan fill="#58a6ff" font-weight="700">anandadevnath</tspan>@<tspan fill="#58a6ff" font-weight="700">github</tspan> ───────────────────────────────────────</text>
-<text x="160" y="108" font-size="14" fill="#8b949e" textLength="540" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Name:</tspan> ........................................... <tspan fill="#e6edf3">RaccoonX</tspan></text>
-<text x="160" y="130" font-size="14" fill="#8b949e" textLength="540" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Role:</tspan> .................... <tspan fill="#e6edf3">Frontend or full-stack engineer</tspan></text>
-<text x="160" y="152" font-size="14" fill="#8b949e" textLength="540" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Uptime:</tspan> ...................... <tspan fill="#e6edf3">2 years, 9 months on GitHub</tspan></text>
-<text x="160" y="174" font-size="14" fill="#8b949e" textLength="540" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Languages:</tspan> .......... <tspan fill="#e6edf3">JavaScript, TypeScript, HTML, Python</tspan></text>
-<text x="160" y="212" font-size="14" fill="#8b949e" textLength="540" lengthAdjust="spacingAndGlyphs">- <tspan fill="#58a6ff" font-weight="700">About</tspan> ────────────────────────────────────────────────────</text>
-<text x="178" y="234" font-size="14" fill="#e6edf3" >I love Linux and Open Source</text>
-<text x="160" y="272" font-size="14" fill="#8b949e" textLength="540" lengthAdjust="spacingAndGlyphs">- <tspan fill="#58a6ff" font-weight="700">Contact</tspan> ──────────────────────────────────────────────────</text>
-<text x="160" y="294" font-size="14" fill="#8b949e" textLength="540" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">GitHub:</tspan> ......................... <tspan fill="#e6edf3">github.com/anandadevnath</tspan></text>
-<text x="160" y="332" font-size="14" fill="#8b949e" textLength="540" lengthAdjust="spacingAndGlyphs">- <tspan fill="#58a6ff" font-weight="700">GitHub Stats</tspan> ─────────────────────────────────────────────</text>
-<text x="160" y="354" font-size="14" fill="#8b949e" textLength="252" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Repos:</tspan> ................ <tspan fill="#e6edf3">43</tspan></text>
-<text x="424" y="354" font-size="14" fill="#8b949e" >|</text>
-<text x="448" y="354" font-size="14" fill="#8b949e" textLength="252" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Stars:</tspan> ................ <tspan fill="#e6edf3">21</tspan></text>
-<text x="160" y="376" font-size="14" fill="#8b949e" textLength="252" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Followers:</tspan> ............ <tspan fill="#e6edf3">14</tspan></text>
-<text x="424" y="376" font-size="14" fill="#8b949e" >|</text>
-<text x="448" y="376" font-size="14" fill="#8b949e" textLength="252" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Following:</tspan> ............. <tspan fill="#e6edf3">5</tspan></text>
-<text x="160" y="398" font-size="14" fill="#8b949e" textLength="252" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Contributions:</tspan> ..... <tspan fill="#e6edf3">1,577</tspan></text>
-<text x="424" y="398" font-size="14" fill="#8b949e" >|</text>
-<text x="448" y="398" font-size="14" fill="#8b949e" textLength="252" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Active days:</tspan> ......... <tspan fill="#e6edf3">250</tspan></text>
-<text x="160" y="420" font-size="14" fill="#8b949e" textLength="252" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Streak:</tspan> ............... <tspan fill="#e6edf3">6d</tspan></text>
-<text x="424" y="420" font-size="14" fill="#8b949e" >|</text>
-<text x="448" y="420" font-size="14" fill="#8b949e" textLength="252" lengthAdjust="spacingAndGlyphs">. <tspan fill="#58a6ff">Best streak:</tspan> ......... <tspan fill="#e6edf3">27d</tspan></text>
-<text x="40" y="498" font-size="14" fill="#8b949e" ><tspan fill="#58a6ff" font-weight="700">anandadevnath@github</tspan>:~$ <tspan fill="#58a6ff">█</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" role="img" aria-label="About Anandadevnath: frontend or full-stack engineer who loves Linux and Open Source">
+<style>@media (prefers-color-scheme: light){[fill="#56c2b0"]{fill:#0f766e}[stroke="#56c2b0"]{stroke:#0f766e}[stop-color="#56c2b0"]{stop-color:#0f766e}[fill="#e6edf3"]{fill:#1f2328}[stroke="#e6edf3"]{stroke:#1f2328}[stop-color="#e6edf3"]{stop-color:#1f2328}[fill="#8b949e"]{fill:#59636e}[stroke="#8b949e"]{stroke:#59636e}[stop-color="#8b949e"]{stop-color:#59636e}[fill="#30363d"]{fill:#d1d9e0}[stroke="#30363d"]{stroke:#d1d9e0}[stop-color="#30363d"]{stop-color:#d1d9e0}[fill="#21262d"]{fill:#ebedf0}[stroke="#21262d"]{stroke:#ebedf0}[stop-color="#21262d"]{stop-color:#ebedf0}[fill="#173f3a"]{fill:#b7e4dc}[stroke="#173f3a"]{stroke:#b7e4dc}[stop-color="#173f3a"]{stop-color:#b7e4dc}[fill="#22675d"]{fill:#6fcabd}[stroke="#22675d"]{stroke:#6fcabd}[stop-color="#22675d"]{stop-color:#6fcabd}[fill="#359588"]{fill:#2f9e90}[stroke="#359588"]{stroke:#2f9e90}[stop-color="#359588"]{stop-color:#2f9e90}[fill="#6fdcc8"]{fill:#0f6b62}[stroke="#6fdcc8"]{stroke:#0f6b62}[stop-color="#6fdcc8"]{stop-color:#0f6b62}}</style>
+<text x="40" y="24" font-size="14" fill="#8b949e" ><tspan fill="#56c2b0" font-weight="700">anandadevnath@github</tspan>:~$ neofetch</text>
+<text x="40" y="64" font-size="14" fill="#8b949e" textLength="780" lengthAdjust="spacingAndGlyphs">- <tspan fill="#56c2b0" font-weight="700">About</tspan> ──────────────────────────────────────────────────────────────────────────────</text>
+<text x="58" y="88" font-size="14" fill="#e6edf3" >I love Linux and Open Source</text>
+<text x="40" y="116" font-size="14" fill="#8b949e" textLength="774" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Name:</tspan> ..................................................................... <tspan fill="#e6edf3">RaccoonX</tspan></text>
+<text x="40" y="138" font-size="14" fill="#8b949e" textLength="774" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Role:</tspan> .............................................. <tspan fill="#e6edf3">Frontend or full-stack engineer</tspan></text>
+<text x="40" y="160" font-size="14" fill="#8b949e" textLength="774" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Uptime:</tspan> ................................................ <tspan fill="#e6edf3">2 years, 9 months on GitHub</tspan></text>
+<text x="40" y="182" font-size="14" fill="#8b949e" textLength="774" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Languages:</tspan> .................................... <tspan fill="#e6edf3">JavaScript, TypeScript, HTML, Python</tspan></text>
+<text x="40" y="224" font-size="14" fill="#8b949e" textLength="780" lengthAdjust="spacingAndGlyphs">- <tspan fill="#56c2b0" font-weight="700">Contact</tspan> ────────────────────────────────────────────────────────────────────────────</text>
+<text x="40" y="248" font-size="14" fill="#8b949e" textLength="774" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">GitHub:</tspan> ................................................... <tspan fill="#e6edf3">github.com/anandadevnath</tspan></text>
+<text x="40" y="290" font-size="14" fill="#8b949e" textLength="780" lengthAdjust="spacingAndGlyphs">- <tspan fill="#56c2b0" font-weight="700">GitHub Stats</tspan> ───────────────────────────────────────────────────────────────────────</text>
+<text x="40" y="314" font-size="14" fill="#8b949e" textLength="369" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Repos:</tspan> ............................. <tspan fill="#e6edf3">43</tspan></text>
+<text x="424" y="314" font-size="14" fill="#8b949e" >|</text>
+<text x="451" y="314" font-size="14" fill="#8b949e" textLength="369" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Stars:</tspan> ............................. <tspan fill="#e6edf3">21</tspan></text>
+<text x="40" y="336" font-size="14" fill="#8b949e" textLength="369" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Followers:</tspan> ......................... <tspan fill="#e6edf3">14</tspan></text>
+<text x="424" y="336" font-size="14" fill="#8b949e" >|</text>
+<text x="451" y="336" font-size="14" fill="#8b949e" textLength="369" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Following:</tspan> .......................... <tspan fill="#e6edf3">5</tspan></text>
+<text x="40" y="358" font-size="14" fill="#8b949e" textLength="369" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Contributions:</tspan> .................. <tspan fill="#e6edf3">1,578</tspan></text>
+<text x="424" y="358" font-size="14" fill="#8b949e" >|</text>
+<text x="451" y="358" font-size="14" fill="#8b949e" textLength="369" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Active days:</tspan> ...................... <tspan fill="#e6edf3">250</tspan></text>
+<text x="40" y="380" font-size="14" fill="#8b949e" textLength="369" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Streak:</tspan> ............................ <tspan fill="#e6edf3">6d</tspan></text>
+<text x="424" y="380" font-size="14" fill="#8b949e" >|</text>
+<text x="451" y="380" font-size="14" fill="#8b949e" textLength="369" lengthAdjust="spacingAndGlyphs">. <tspan fill="#56c2b0">Best streak:</tspan> ...................... <tspan fill="#e6edf3">27d</tspan></text>
 </svg>

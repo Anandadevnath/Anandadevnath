@@ -6,7 +6,6 @@
   <img src="about.svg" alt="About RaccoonX: frontend or full-stack engineer who loves Linux and Open Source" width="100%" />
 </p>
 
-## Activity
 <p align="center">
   <img src="activity.svg" alt="anandadevnath's contribution activity" width="100%" />
 </p>
